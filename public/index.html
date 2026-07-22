@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Yapılacaklar Listesi</h1>
+        <div style="display:flex; gap:10px; align-items:center;">
+            <div class="search-container" style="display:flex; gap:10px; align-items: center;">
+                <input type="text" id="searchInput" placeholder="Kart ara...">
+
+                <div class="filter-dropdown" style="position:relative;">
+                    <button onclick="toggleFilterMenu()" class="glass-btn">Seçenekler ▼</button>
+
+                    <div id="filterMenuContent" class="filter-menu-content"
+                        style="display:none; position:absolute; right:0; top:110%; background:white; padding:15px; border-radius:8px; box-shadow:0 5px 15px rgba(0,0,0,0.1); z-index:100; min-width:220px; border: 1px solid #eee;">
+                        <div style="margin-bottom:12px;">
+                            <label style="display:block; font-size:12px; margin-bottom:5px; color:#666;">Önem
+                                Derecesi</label>
+                            <select id="filterPriority"
+                                style="width:100%; padding:6px; border:1px solid #ddd; border-radius:4px;">
+                                <option value="all">Tümü</option>
+                                <option value="Yüksek">Yüksek Önem</option>
+                                <option value="Normal">Normal Önem</option>
+                                <option value="Düşük">Düşük Önem</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-bottom:15px;">
+                            <label
+                                style="display:block; font-size:12px; margin-bottom:5px; color:#666;">Sıralama</label>
+                            <select id="sortSelect"
+                                style="width:100%; padding:6px; border:1px solid #ddd; border-radius:4px;">
+                                <option value="default">Varsayılan</option>
+                                <option value="date-asc">Tarih (Yakın)</option>
+                                <option value="date-desc">Tarih (Uzak)</option>
+                            </select>
+                        </div>
+
+                        <div
+                            style="display:flex; gap:10px; justify-content:space-between; padding-top:10px; border-top:1px solid #eee;">
+                            <button onclick="resetFilters()"
+                                style="padding: 6px 12px; font-size:12px; cursor: pointer; background-color: #f1f1f1; color: #333; border: none; border-radius: 4px;">Sıfırla</button>
+                            <button onclick="applyFilters()"
+                                style="padding: 6px 12px; font-size:12px; cursor: pointer; background-color: #4dcf58; color: white; border: none; border-radius: 4px;">Uygula</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="logout()" class="glass-btn"
+                style="background: rgba(220, 53, 69, 0.4); width:auto; justify-content:center;"
+                title="Çıkış Yap">Çıkış</button>
+        </div>
+    </div>
+
+    <div id="board" class="board-container">
+
+    </div>
+
+    <div id="addCardModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Yeni Kart Ekle</h2>
+            <form id="addCardForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label>Başlık</label>
+                    <input type="text" id="cardTitle" required placeholder="Kart başlığı...">
+                </div>
+
+                <div class="form-group">
+                    <label>Açıklama</label>
+                    <textarea id="cardDesc" rows="3" placeholder="Kart açıklaması..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Önem Seviyesi</label>
+                        <select id="cardPriority" required>
+                            <option value="Normal">Normal</option>
+                            <option value="Yüksek">Yüksek</option>
+                            <option value="Düşük">Düşük</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Son Tarih</label>
+                        <input type="datetime-local" id="cardDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Kart Rengi</label>
+                    <div class="color-palette">
+                        <input type="radio" name="cardColor" id="c1" value="#FFFFFF" checked>
+                        <label for="c1" style="background-color: #FFFFFF;"></label>
+
+                        <input type="radio" name="cardColor" id="c2" value="#f0e266">
+                        <label for="c2" style="background-color: #f0e266;"></label>
+
+                        <input type="radio" name="cardColor" id="c3" value="#6aacdb">
+                        <label for="c3" style="background-color: #6aacdb;"></label>
+
+                        <input type="radio" name="cardColor" id="c4" value="#4dcf58">
+                        <label for="c4" style="background-color: #4dcf58;"></label>
+
+                        <input type="radio" name="cardColor" id="c5" value="#de4d63">
+                        <label for="c5" style="background-color: #de4d63;"></label>
+
+                        <input type="radio" name="cardColor" id="c6" value="#d29adb">
+                        <label for="c6" style="background-color: #d29adb;"></label>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">İptal</button>
+                    <button type="submit" class="btn-save">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
